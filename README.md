@@ -1,36 +1,36 @@
-# ioc-hunter
+<div align="center">
 
-Static triage for malware samples: pulls **IOCs** and **suspicious capabilities** out of a binary without executing it. Pure Python, no dependencies.
+<img src="assets/demo.svg" width="100%" alt="ioc-hunter demo"/>
 
-```console
-$ python3 ioc_hunter.py sample.bin
-[*] sample.bin · PE · 367 bytes
-    md5    5c4b14a09fd3eff0eb937e399ed5e70d
-    sha256 480d4e78d1d801ce826ea3fd89d0e65acf3699da52fab3ce9bf2c9a21c1081a6
-    entropy 4.795
+<img src="https://img.shields.io/badge/Python-0a0e14?style=for-the-badge&labelColor=0a0e14&logo=python&logoColor=ff9e3d"/>
+<img src="https://img.shields.io/badge/analysis-static-ff9e3d?style=for-the-badge&labelColor=0a0e14"/>
+<img src="https://img.shields.io/badge/output-JSON-ffd166?style=for-the-badge&labelColor=0a0e14"/>
 
-[url] 1
-    > http://evil-c2.example.com:8443/gate.php
-[registry] 1
-    > HKCU\Software\Microsoft\Windows\CurrentVersion\Run\updater
-[base64_decoded] 1
-    > cG93ZXJzaGVsbCAtZW5jIHBheWxvYWQg… → powershell -enc payload from c2
+**Rip IOCs and malicious capabilities out of a malware sample, without ever running it.**
 
-[capabilities]
-    injection      CreateRemoteThread, VirtualAllocEx, WriteProcessMemory
-    anti-analysis  IsDebuggerPresent
-```
+</div>
 
-## What it finds
+## ✨ Features
 
-- URLs, IPs, domains, emails, registry keys, Windows paths, BTC wallets
-- base64 blobs that decode to readable text
-- APIs grouped by behavior: injection, anti-analysis, persistence, network, crypto, execution
-- hashes, file format and entropy (flags likely packed samples)
-- ASCII **and** UTF-16 strings
+- 🌐 **IOCs**: URLs, IPs, domains, emails, registry keys, Windows paths, BTC wallets
+- 🧬 **Capabilities**: APIs grouped by behavior (process injection, anti-analysis, persistence, network, crypto, execution)
+- 🔎 **Hidden strings**: ASCII *and* UTF-16LE, plus base64 blobs that decode to readable text
+- 📦 **Triage metadata**: MD5, SHA-256, PE / ELF detection, Shannon entropy with a *likely packed* warning
+- 🤖 **`--json`** output to pipe into other tools or reports
+
+## 🚀 Quick start
 
 ```bash
-python3 ioc_hunter.py <file> [-n min_len] [--json]
+git clone https://github.com/42Destin/ioc-hunter && cd ioc-hunter
+python3 ioc_hunter.py sample.exe
+python3 ioc_hunter.py sample.exe --json > report.json
 ```
 
-> Static analysis only, nothing is executed. Handle real samples inside an isolated VM.
+## 🧠 How it works
+
+```
+bytes ─► ASCII + UTF-16 strings ─► regex IOCs ─► base64 decode ─► API capability map ─► report
+  └────► hashes + entropy
+```
+
+> 🧪 Static analysis only, nothing is executed. Still, handle real samples inside an isolated VM.
